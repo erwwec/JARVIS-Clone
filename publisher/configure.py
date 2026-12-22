@@ -18,6 +18,10 @@ def deploy(key: Path, owner: int, token: str):
     if not re.fullmatch(r"app[0-9]+:[A-Za-z0-9_-]+", token):
         raise ValueError("Нужен CLI Access из Serverless, формат app<id>:<secret>.")
 
+    state = directory / ".tgcloud"
+    state.mkdir(mode=0o700, exist_ok=True)
+    if os.name != "nt":
+        state.chmod(0o700)
     settings = directory / "tgcloud" / "lib" / "installation.js"
     # This private module goes only to the authenticated Telegram backend.
     fd = os.open(settings, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)

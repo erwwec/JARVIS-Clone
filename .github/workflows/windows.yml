@@ -53,7 +53,13 @@ jobs:
           $desktop = [Environment]::GetFolderPath('Desktop')
           $shortcut = Join-Path $desktop 'Запустить JARVIS.lnk'
           if (!(Test-Path $shortcut)) { throw 'Desktop shortcut missing' }
-          if ((New-Object -ComObject WScript.Shell).CreateShortcut($shortcut).TargetPath -ne (Join-Path $root 'python\pythonw.exe')) { throw 'Unexpected shortcut target' }
+          $link = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
+          $target = [Environment]::ExpandEnvironmentVariables($link.TargetPath)
+          $script = [Environment]::ExpandEnvironmentVariables($link.Arguments.Trim('"'))
+          if ((Get-FileHash -LiteralPath $target).Hash -ne (Get-FileHash -LiteralPath (Join-Path $root 'python\pythonw.exe')).Hash) { throw 'Unexpected shortcut target' }
+          if ((Get-FileHash -LiteralPath $script).Hash -ne (Get-FileHash -LiteralPath (Join-Path $root 'app\launch.pyw')).Hash) { throw 'Unexpected shortcut arguments' }
+          $hash = (Get-FileHash -LiteralPath $setup.FullName).Hash.ToLowerInvariant()
+          Write-Host "JARVIS_INSTALLER $($setup.Name) $($setup.Length) $hash"
       - uses: actions/upload-artifact@v4
         with:
           name: jarvis-windows-x64

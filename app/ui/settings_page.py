@@ -903,7 +903,7 @@ class SettingsPage(QWidget):
         box.setContentsMargins(8, 8, 8, 8)
         title = QLabel("JARVIS PRO · Windows")
         title.setStyleSheet("font-size: 22px; font-weight: 700; letter-spacing: 1px;")
-        sub = QLabel("Нативный интерфейс Qt, локальный каталог команд, распознавание GigaAM и синтез Piper.")
+        sub = QLabel("Нативный интерфейс Qt, локальный каталог команд, распознавание GigaAM и синтез Windows SAPI.")
         sub.setStyleSheet("color: rgba(235,235,245,0.6); font-size: 13px; line-height: 160%;")
         sub.setWordWrap(True)
         box.addWidget(title)

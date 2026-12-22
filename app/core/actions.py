@@ -266,7 +266,7 @@ class ActionRunner:
     def _open_browser(self, url: str = "") -> None:
         selected = str(self.settings.get("profile_browser", "Браузер Windows"))
         names = {"Google Chrome": "chrome.exe", "Microsoft Edge": "msedge.exe", "Firefox": "firefox.exe"}
-        if selected == "Браузер Windows":
+        if selected in ("Системный браузер", "Браузер Windows"):
             if url:
                 if not webbrowser.open(url):
                     raise OSError("Windows не смогла открыть ссылку")
