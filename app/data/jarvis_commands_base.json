@@ -1,0 +1,2035 @@
+{
+  "version": 1,
+  "embedded_base_commands_revision": "distribution-2",
+  "command_counter": 9137,
+  "command_view_mode": "tree",
+  "new_command_style": "style2",
+  "location_order": [
+    "Базовые команды",
+    "Базовые команды/Система",
+    "Базовые команды/Браузер",
+    "Базовые команды/Видео",
+    "Базовые команды/Сайты"
+  ],
+  "open_states": {
+    "Базовые команды": true,
+    "Базовые команды/Браузер": false,
+    "Базовые команды/Видео": false,
+    "Базовые команды/Сайты": false,
+    "Базовые команды/Система": false
+  },
+  "commands": {
+    "Базовые команды": [
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_openurl",
+            "name": "Launch.OpenURL",
+            "value": "https://dzen.ru/"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "126",
+        "location": "Базовые команды",
+        "name": "Яндекс",
+        "optional_phrase": "",
+        "phrase": "яндекс, открой яндекс, запусти яндекс, зайди в яндекс, дзен",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_openurl",
+            "name": "Launch.OpenURL",
+            "value": "https://www.youtube.com/"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "115",
+        "location": "Базовые команды",
+        "name": "Ютуб",
+        "optional_phrase": "",
+        "phrase": "ютуб, ютюб, открой ютуб, запусти ютуб, зайди на ютуб",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_openurl",
+            "name": "Launch.OpenURL",
+            "value": "https://vk.com/feed"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "150",
+        "location": "Базовые команды",
+        "name": "ВК",
+        "optional_phrase": "",
+        "phrase": "вк, вконтакте, открой вк, открой вконтакте, запусти вк, зайди в вк",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_openurl",
+            "name": "Launch.OpenURL",
+            "value": "https://translate.yandex.ru/"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "151",
+        "location": "Базовые команды",
+        "name": "Переводчик",
+        "optional_phrase": "",
+        "phrase": "переводчик, перевод, открой переводчик, запусти переводчик",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_openurl",
+            "name": "Launch.OpenURL",
+            "value": "https://www.google.com/"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "188",
+        "location": "Базовые команды",
+        "name": "Гугл",
+        "optional_phrase": "",
+        "phrase": "гугл, поиск, открой гугл, запусти гугл, зайди в гугл",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "window_close",
+            "name": "Window.Close",
+            "value": ""
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "125",
+        "location": "Базовые команды",
+        "name": "Закрыть окно",
+        "optional_phrase": "",
+        "phrase": "закрой окно, закрой программу",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "window_maximize",
+            "name": "Window.Maximize",
+            "value": ""
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "164",
+        "location": "Базовые команды",
+        "name": "На весь экран",
+        "optional_phrase": "",
+        "phrase": "на весь экран, разверни окно, разверни на максимум",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "window_normalize",
+            "name": "Window.Normalize",
+            "value": ""
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "144",
+        "location": "Базовые команды",
+        "name": "Нормальное окно",
+        "optional_phrase": "",
+        "phrase": "нормальное окно, нормализуй окно, восстанови окно",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "window_minimize",
+            "name": "Window.Minimize",
+            "value": ""
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "145",
+        "location": "Базовые команды",
+        "name": "Сверни окно",
+        "optional_phrase": "",
+        "phrase": "сверни окно, свернуть окно, сверни активное окно, минимизируй окно",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "inputkeys_send",
+            "name": "InputKeys.Send",
+            "value": "^v"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "178",
+        "location": "Базовые команды",
+        "name": "Вставить",
+        "optional_phrase": "",
+        "phrase": "вставь, вставить",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "inputkeys_send",
+            "name": "InputKeys.Send",
+            "value": "^c"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "204",
+        "location": "Базовые команды",
+        "name": "Скопировать",
+        "optional_phrase": "",
+        "phrase": "скопируй, скопировать",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "inputkeys_send",
+            "name": "InputKeys.Send",
+            "value": "^z"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "131",
+        "location": "Базовые команды",
+        "name": "Отменить ввод",
+        "optional_phrase": "",
+        "phrase": "отмени ввод, отмени печать, отмена ввода",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "window_switch",
+            "name": "Переключить окно",
+            "value": ""
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "132",
+        "location": "Базовые команды",
+        "name": "Другое окно",
+        "optional_phrase": "",
+        "phrase": "другое окно, следующее окно, переключи окно",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "inputkeys_send",
+            "name": "InputKeys.Send",
+            "value": "{F5}"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "136",
+        "location": "Базовые команды",
+        "name": "Обнови страницу",
+        "optional_phrase": "",
+        "phrase": "обнови страницу, обновить страницу, обнови",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "window_undo",
+            "name": "Вернуть состояние окна",
+            "value": ""
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "155",
+        "location": "Базовые команды",
+        "name": "Назад",
+        "optional_phrase": "",
+        "phrase": "назад, вернись назад",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "window_redo",
+            "name": "Повторить состояние окна",
+            "value": ""
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "156",
+        "location": "Базовые команды",
+        "name": "Вперед",
+        "optional_phrase": "",
+        "phrase": "вперед, верни вперед",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "inputkeys_send",
+            "name": "InputKeys.Send",
+            "value": "{DELETE}"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "166",
+        "location": "Базовые команды",
+        "name": "Удали",
+        "optional_phrase": "",
+        "phrase": "удали, удалить",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "inputkeys_send",
+            "name": "InputKeys.Send",
+            "value": "{ENTER}"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "167",
+        "location": "Базовые команды",
+        "name": "Энтер",
+        "optional_phrase": "",
+        "phrase": "энтер, нажми энтер, ввод",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "inputkeys_send",
+            "name": "InputKeys.Send",
+            "value": "alt+shift"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "152",
+        "location": "Базовые команды",
+        "name": "Смени язык",
+        "optional_phrase": "",
+        "phrase": "смени язык, смени раскладку, сменить язык, сменить раскладку, переключи язык, переключи раскладку",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "mouse_leftclick",
+            "name": "Mouse.LeftClick",
+            "value": ""
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "180",
+        "location": "Базовые команды",
+        "name": "Клик",
+        "optional_phrase": "",
+        "phrase": "клик, нажми, нажми мышкой",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "sound_setvol",
+            "name": "Sound.SetVolume",
+            "value": "{1}"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "154",
+        "location": "Базовые команды",
+        "name": "Громкость",
+        "optional_phrase": "",
+        "phrase": "громкость на, поставь громкость на, установи громкость на, громкость сто, громкость на сто",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "system_monitor_off",
+            "name": "Monitor.Off",
+            "value": ""
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "174",
+        "location": "Базовые команды",
+        "name": "Выключи монитор",
+        "optional_phrase": "",
+        "phrase": "выключи монитор, погаси экран",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "system_sleep",
+            "name": "System.Sleep",
+            "value": ""
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "194",
+        "location": "Базовые команды",
+        "name": "Спящий режим",
+        "optional_phrase": "",
+        "phrase": "спящий режим, отправь компьютер в сон",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "system_diagnostics",
+            "name": "Собрать диагностику системы",
+            "value": ""
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "9105",
+        "location": "Базовые команды",
+        "name": "Диагностика системы",
+        "optional_phrase": "",
+        "phrase": "диагностика системы, проверь систему, проверка системы",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Спасибо.mp3"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "217",
+        "location": "Базовые команды",
+        "name": "Спасибо",
+        "optional_phrase": "",
+        "phrase": "спасибо, благодарю",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "media_play_pause",
+            "name": "Пауза или продолжение видео",
+            "value": ""
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "218",
+        "location": "Базовые команды",
+        "name": "Пауза",
+        "optional_phrase": "",
+        "phrase": "пауза, паузу, поставь на паузу, поставь видео на паузу, приостанови видео, останови видео, останови воспроизведение, продолжи воспроизведение, продолжи видео, воспроизведи видео, воспроизвести видео, включи видео, проиграй видео, возобнови видео",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_command_line",
+            "name": "Launch.CommandLine",
+            "value": "start winword"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "500",
+        "location": "Базовые команды",
+        "name": "Открой Ворд",
+        "optional_phrase": "",
+        "phrase": "ворд, открой ворд, запусти ворд, документ ворд",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_command_line",
+            "name": "Launch.CommandLine",
+            "value": "start powerpnt"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "ui_cmd_9137",
+        "location": "Базовые команды",
+        "name": "Открой Поверпоинт",
+        "optional_phrase": "",
+        "phrase": "поверпоинт, открой поверпоинт, запусти поверпоинт, презентации",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "media_seek_percent",
+            "name": "media_seek_percent",
+            "value": "50"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "427",
+        "location": "Базовые команды",
+        "name": "Перемотай на середину",
+        "optional_phrase": "",
+        "phrase": "перемотай на середину, перемотай середину, перемотай в середину, середина видео",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "media_seek_percent",
+            "name": "media_seek_percent",
+            "value": "100"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "431",
+        "location": "Базовые команды",
+        "name": "Перемотай в конец",
+        "optional_phrase": "",
+        "phrase": "перемотай в конец, перемотай конец, конец видео, в конец видео",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "media_seek_percent",
+            "name": "media_seek_percent",
+            "value": "0"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "426",
+        "location": "Базовые команды",
+        "name": "Перемотай в начало",
+        "optional_phrase": "",
+        "phrase": "перемотай в начало, перемотай начало, начало видео, в начало видео, сначала",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "media_seek_seconds",
+            "name": "media_seek_seconds",
+            "value": "10"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "424",
+        "location": "Базовые команды",
+        "name": "Перемотай",
+        "optional_phrase": "",
+        "phrase": "перемотай, перемотай вперед, перемотай видео",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "media_next",
+            "name": "Следующее видео",
+            "value": ""
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "420",
+        "location": "Базовые команды",
+        "name": "Следующее видео",
+        "optional_phrase": "",
+        "phrase": "следующее видео, следующий ролик",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "media_previous",
+            "name": "Предыдущее видео",
+            "value": ""
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "425",
+        "location": "Базовые команды",
+        "name": "Предыдущее видео",
+        "optional_phrase": "",
+        "phrase": "предыдущее видео, прошлое видео, прошлый ролик",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "media_fullscreen",
+            "name": "Полноэкранный режим видео",
+            "value": ""
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "447",
+        "location": "Базовые команды",
+        "name": "Полноэкранный режим",
+        "optional_phrase": "",
+        "phrase": "полный экран, полноэкранный режим, видео на весь экран, открой видео на весь экран, разверни видео на весь экран",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "inputkeys_send",
+            "name": "InputKeys.Send",
+            "value": "{C}"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "442",
+        "location": "Базовые команды",
+        "name": "Субтитры",
+        "optional_phrase": "",
+        "phrase": "субтитры, включи субтитры, выключи субтитры",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "Sound.PlayStream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "media_miniplayer",
+            "name": "Мини-проигрыватель",
+            "value": ""
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "445",
+        "location": "Базовые команды",
+        "name": "Мини-проигрыватель",
+        "optional_phrase": "",
+        "phrase": "мини проигрыватель, маленький режим видео",
+        "voice_feedback": false
+      }
+    ],
+    "Базовые команды/Система": [
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_command_line",
+            "name": "launch_command_line",
+            "value": "start calc"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2003",
+        "location": "Базовые команды/Система",
+        "name": "Калькулятор",
+        "optional_phrase": "",
+        "phrase": "калькулятор, открой калькулятор",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_command_line",
+            "name": "launch_command_line",
+            "value": "start notepad"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2004",
+        "location": "Базовые команды/Система",
+        "name": "Блокнот",
+        "optional_phrase": "",
+        "phrase": "блокнот, открой блокнот",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_command_line",
+            "name": "launch_command_line",
+            "value": "start ms-settings:"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2005",
+        "location": "Базовые команды/Система",
+        "name": "Параметры Windows",
+        "optional_phrase": "",
+        "phrase": "параметры виндовс, открой параметры, настройки системы",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "system_lock_screen",
+            "name": "system_lock_screen",
+            "value": ""
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2006",
+        "location": "Базовые команды/Система",
+        "name": "Заблокировать экран",
+        "optional_phrase": "",
+        "phrase": "заблокируй экран, заблокируй компьютер, блокировка экрана",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_command_line",
+            "name": "launch_command_line",
+            "value": "start ms-screenclip:"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2007",
+        "location": "Базовые команды/Система",
+        "name": "Скриншот",
+        "optional_phrase": "",
+        "phrase": "скриншот, сделай скриншот, снимок экрана, ножницы",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "win+d"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2008",
+        "location": "Базовые команды/Система",
+        "name": "Рабочий стол",
+        "optional_phrase": "",
+        "phrase": "покажи рабочий стол, сверни все окна, свернуть всё",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "win+s"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2009",
+        "location": "Базовые команды/Система",
+        "name": "Поиск Windows",
+        "optional_phrase": "",
+        "phrase": "поиск виндовс, виндовс поиск, поиск в системе",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "win+v"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2010",
+        "location": "Базовые команды/Система",
+        "name": "Буфер обмена",
+        "optional_phrase": "",
+        "phrase": "буфер обмена, история буфера, открой буфер",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "win+."
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2011",
+        "location": "Базовые команды/Система",
+        "name": "Эмодзи",
+        "optional_phrase": "",
+        "phrase": "эмодзи, открой эмодзи, смайлики, панель эмодзи",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+a"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2012",
+        "location": "Базовые команды/Система",
+        "name": "Выделить всё",
+        "optional_phrase": "",
+        "phrase": "выдели всё, выделить все, выдели текст",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+x"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2013",
+        "location": "Базовые команды/Система",
+        "name": "Вырезать",
+        "optional_phrase": "",
+        "phrase": "вырежи, вырезать",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+s"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2014",
+        "location": "Базовые команды/Система",
+        "name": "Сохранить",
+        "optional_phrase": "",
+        "phrase": "сохрани файл, сохранить файл, сохрани документ",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+y"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2015",
+        "location": "Базовые команды/Система",
+        "name": "Повторить ввод",
+        "optional_phrase": "",
+        "phrase": "повтори ввод, верни отменённый текст, повтори отменённое",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+p"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2016",
+        "location": "Базовые команды/Система",
+        "name": "Печать",
+        "optional_phrase": "",
+        "phrase": "распечатай, печать документа, напечатай документ",
+        "voice_feedback": false
+      }
+    ],
+    "Базовые команды/Браузер": [
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+t"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2017",
+        "location": "Базовые команды/Браузер",
+        "name": "Новая вкладка",
+        "optional_phrase": "",
+        "phrase": "новая вкладка, открой вкладку, создай вкладку",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+w"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2018",
+        "location": "Базовые команды/Браузер",
+        "name": "Закрыть вкладку",
+        "optional_phrase": "",
+        "phrase": "закрой вкладку, закрыть вкладку",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+shift+t"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2019",
+        "location": "Базовые команды/Браузер",
+        "name": "Вернуть вкладку",
+        "optional_phrase": "",
+        "phrase": "верни вкладку, восстанови вкладку, открой закрытую вкладку",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+tab"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2020",
+        "location": "Базовые команды/Браузер",
+        "name": "Следующая вкладка",
+        "optional_phrase": "",
+        "phrase": "следующая вкладка, переключи вкладку",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+shift+tab"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2021",
+        "location": "Базовые команды/Браузер",
+        "name": "Предыдущая вкладка",
+        "optional_phrase": "",
+        "phrase": "предыдущая вкладка, прошлая вкладка",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+n"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2022",
+        "location": "Базовые команды/Браузер",
+        "name": "Новое окно",
+        "optional_phrase": "",
+        "phrase": "новое окно браузера, открой новое окно",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+shift+n"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2023",
+        "location": "Базовые команды/Браузер",
+        "name": "Инкогнито",
+        "optional_phrase": "",
+        "phrase": "инкогнито, режим инкогнито, приватное окно",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+l"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2024",
+        "location": "Базовые команды/Браузер",
+        "name": "Адресная строка",
+        "optional_phrase": "",
+        "phrase": "адресная строка, перейди в адрес, фокус на адрес",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+="
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2025",
+        "location": "Базовые команды/Браузер",
+        "name": "Увеличить масштаб",
+        "optional_phrase": "",
+        "phrase": "увеличь масштаб, приблизь страницу",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+-"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2026",
+        "location": "Базовые команды/Браузер",
+        "name": "Уменьшить масштаб",
+        "optional_phrase": "",
+        "phrase": "уменьши масштаб, отдали страницу",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+0"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2027",
+        "location": "Базовые команды/Браузер",
+        "name": "Сбросить масштаб",
+        "optional_phrase": "",
+        "phrase": "сбрось масштаб, нормальный масштаб, обычный масштаб",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+d"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2028",
+        "location": "Базовые команды/Браузер",
+        "name": "Закладка",
+        "optional_phrase": "",
+        "phrase": "добавь закладку, сохрани в закладки, добавь в закладки",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+h"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2029",
+        "location": "Базовые команды/Браузер",
+        "name": "История браузера",
+        "optional_phrase": "",
+        "phrase": "история браузера, открой историю",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "ctrl+j"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2030",
+        "location": "Базовые команды/Браузер",
+        "name": "Загрузки",
+        "optional_phrase": "",
+        "phrase": "загрузки, открой загрузки, мои загрузки",
+        "voice_feedback": false
+      }
+    ],
+    "Базовые команды/Видео": [
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "m"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2032",
+        "location": "Базовые команды/Видео",
+        "name": "Без звука видео",
+        "optional_phrase": "",
+        "phrase": "выключи звук видео, беззвучно, отключи звук видео",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "media_seek_seconds",
+            "name": "media_seek_seconds",
+            "value": "-10"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2033",
+        "location": "Базовые команды/Видео",
+        "name": "Отмотать назад",
+        "optional_phrase": "",
+        "phrase": "отмотай назад, перемотай назад, назад видео",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "shift+."
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2034",
+        "location": "Базовые команды/Видео",
+        "name": "Ускорить видео",
+        "optional_phrase": "",
+        "phrase": "ускорь видео, быстрее видео, увеличь скорость видео",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "shift+,"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2035",
+        "location": "Базовые команды/Видео",
+        "name": "Замедлить видео",
+        "optional_phrase": "",
+        "phrase": "замедли видео, медленнее видео, понизь скорость видео",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "keyboard_hotkey",
+            "name": "keyboard_hotkey",
+            "value": "t"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2036",
+        "location": "Базовые команды/Видео",
+        "name": "Режим театра",
+        "optional_phrase": "",
+        "phrase": "режим театра, театральный режим, расширь видео",
+        "voice_feedback": false
+      }
+    ],
+    "Базовые команды/Сайты": [
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_openurl",
+            "name": "launch_openurl",
+            "value": "https://www.google.com/maps"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2037",
+        "location": "Базовые команды/Сайты",
+        "name": "Карты",
+        "optional_phrase": "",
+        "phrase": "карты, открой карты, гугл карты, покажи карту",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_openurl",
+            "name": "launch_openurl",
+            "value": "https://mail.google.com"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2038",
+        "location": "Базовые команды/Сайты",
+        "name": "Почта",
+        "optional_phrase": "",
+        "phrase": "почта, открой почту, гмайл, мой имейл",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_openurl",
+            "name": "launch_openurl",
+            "value": "https://chatgpt.com"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2039",
+        "location": "Базовые команды/Сайты",
+        "name": "Чат GPT",
+        "optional_phrase": "",
+        "phrase": "чат гпт, открой чат гпт, нейросеть чат",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_openurl",
+            "name": "launch_openurl",
+            "value": "https://ru.wikipedia.org"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2040",
+        "location": "Базовые команды/Сайты",
+        "name": "Википедия",
+        "optional_phrase": "",
+        "phrase": "википедия, открой википедию, вики",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_openurl",
+            "name": "launch_openurl",
+            "value": "https://github.com"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2041",
+        "location": "Базовые команды/Сайты",
+        "name": "Гитхаб",
+        "optional_phrase": "",
+        "phrase": "гитхаб, гит хаб, гитхап, гит хэп, открой гитхаб, открой гит хаб",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_openurl",
+            "name": "launch_openurl",
+            "value": "https://www.twitch.tv"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2042",
+        "location": "Базовые команды/Сайты",
+        "name": "Твич",
+        "optional_phrase": "",
+        "phrase": "открой твич, открой твитч",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "catalog_open",
+            "name": "Открыть приложение Telegram",
+            "value": "telegram"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2043",
+        "location": "Базовые команды/Сайты",
+        "name": "Телеграм",
+        "optional_phrase": "",
+        "phrase": "телеграм, открой телеграм, телега",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "catalog_open",
+            "name": "Открыть приложение Яндекс Музыки",
+            "value": "yandex-music"
+          }
+        ],
+        "combination_mode": true,
+        "confirm": false,
+        "enabled": true,
+        "id": "2044",
+        "location": "Базовые команды/Сайты",
+        "name": "Яндекс Музыка",
+        "optional_phrase": "",
+        "phrase": "яндекс музыка, открой яндекс музыку, музыка, открой музыку, включи музыку",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_openurl",
+            "name": "launch_openurl",
+            "value": "https://www.ozon.ru"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2045",
+        "location": "Базовые команды/Сайты",
+        "name": "Озон",
+        "optional_phrase": "",
+        "phrase": "озон, открой озон",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_openurl",
+            "name": "launch_openurl",
+            "value": "https://www.avito.ru"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2046",
+        "location": "Базовые команды/Сайты",
+        "name": "Авито",
+        "optional_phrase": "",
+        "phrase": "открой авито, открой а вито",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_openurl",
+            "name": "launch_openurl",
+            "value": "https://aliexpress.ru"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2047",
+        "location": "Базовые команды/Сайты",
+        "name": "Алиэкспресс",
+        "optional_phrase": "",
+        "phrase": "алиэкспресс, открой алиэкспресс",
+        "voice_feedback": false
+      },
+      {
+        "actions": [
+          {
+            "description": "",
+            "id": "sound_playstream",
+            "name": "sound_playstream",
+            "value": "Jarvis_Sound_Pack\\Выполняю.mp3"
+          },
+          {
+            "description": "",
+            "id": "launch_openurl",
+            "name": "launch_openurl",
+            "value": "https://www.netflix.com"
+          }
+        ],
+        "combination_mode": false,
+        "confirm": false,
+        "enabled": true,
+        "id": "2048",
+        "location": "Базовые команды/Сайты",
+        "name": "Нетфликс",
+        "optional_phrase": "",
+        "phrase": "нетфликс, открой нетфликс",
+        "voice_feedback": false
+      }
+    ]
+  }
+}

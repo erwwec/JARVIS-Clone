@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+node_modules/
+.tgcloud/
+*.sqlite*
+*.pem
+*.key
+*.jarvis-license
+*.jarvis-request
+publisher/tgcloud/lib/installation.js
+publisher/tgcloud/lib/ed25519.bundle.js
+app/runtime/gigaam/*.onnx
+app/runtime/gigaam/v3_vocab.txt

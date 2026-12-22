@@ -1,0 +1,9 @@
+Offline Russian ASR: GigaAM v3 RNNT, INT8 ONNX export.
+Weights: https://huggingface.co/istupakov/gigaam-v3-onnx
+Revision: 322c3b29492673eb7d0b434bfa9dfb8653e34d02
+GigaAM / GigaChat model license: LICENSE.txt
+Preprocessor gigaam_v3.onnx and greedy RNNT decoding adapted from
+onnx-asr 0.12.0, https://github.com/istupakov/onnx-asr (MIT).
+Copyright (c) 2025 Ilya Stupakov. See ONNX-ASR-LICENSE.txt.
+Native inference: Microsoft ONNX Runtime 1.30.0, CPU only (MIT).
+No Python interpreter or network service is needed at runtime.

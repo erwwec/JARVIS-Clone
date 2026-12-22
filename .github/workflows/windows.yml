@@ -1,0 +1,62 @@
+name: Build Windows installer
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'app/**'
+      - 'packaging/**'
+      - '.github/workflows/windows.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Prepare x64 application
+        run: python packaging/prepare.py
+      - name: Verify Windows runtime
+        shell: pwsh
+        run: |
+          & build/payload/python/python.exe build/payload/app/launch.pyw --version
+          if ($LASTEXITCODE -ne 0) { throw 'Embedded Windows runtime failed' }
+          & build/payload/python/python.exe -c "import PySide6, onnxruntime, cryptography; from core.activation import hardware_id; assert len(hardware_id()) == 64"
+          if ($LASTEXITCODE -ne 0) { throw 'Windows activation dependencies failed' }
+      - name: Install Inno Setup and compile
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $inno = Join-Path $env:RUNNER_TEMP 'inno.exe'
+          Invoke-WebRequest 'https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe' -OutFile $inno
+          $process = Start-Process $inno '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw 'Inno Setup install failed' }
+          $iscc = Join-Path $env:ProgramFiles 'Inno Setup 7\ISCC.exe'
+          $version = & python -c "from app.core.build_info import VERSION; print(VERSION)"
+          $payload = (Resolve-Path build/payload).Path
+          $output = (New-Item -ItemType Directory -Force dist).FullName
+          & $iscc "/DBuildVersion=$version" "/DPayloadDir=$payload" "/DInstallerDir=$output" /Qp packaging/JARVIS.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Inno Setup compilation failed' }
+      - name: Installer smoke test
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = Get-ChildItem dist/JARVIS-Setup-*-x64.exe | Select-Object -First 1
+          $root = Join-Path $env:RUNNER_TEMP 'jarvis smoke install'
+          $p = Start-Process $setup.FullName "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon /DIR=`"$root`"" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installer exit $($p.ExitCode)" }
+          & (Join-Path $root 'python\python.exe') (Join-Path $root 'app\launch.pyw') --version
+          if ($LASTEXITCODE -ne 0) { throw 'Installed version failed' }
+          $desktop = [Environment]::GetFolderPath('Desktop')
+          $shortcut = Join-Path $desktop 'Запустить JARVIS.lnk'
+          if (!(Test-Path $shortcut)) { throw 'Desktop shortcut missing' }
+          if ((New-Object -ComObject WScript.Shell).CreateShortcut($shortcut).TargetPath -ne (Join-Path $root 'python\pythonw.exe')) { throw 'Unexpected shortcut target' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-windows-x64
+          path: dist/JARVIS-Setup-*-x64.exe
+          if-no-files-found: error
+          compression-level: 0

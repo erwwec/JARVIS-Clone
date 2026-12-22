@@ -1,0 +1,9 @@
+{
+  "base": "https://huggingface.co/istupakov/gigaam-v3-onnx/resolve/322c3b29492673eb7d0b434bfa9dfb8653e34d02/",
+  "models": {
+    "v3_rnnt_decoder.int8.onnx": "b9ad90cf00a5619d7fe23b054d307406d8ab37b4b1556857690a65c2aba36c30",
+    "v3_rnnt_encoder.int8.onnx": "fee39808a937beb46e870bb45c306e89e587f5b57db85c6c7627adcd30b767b8",
+    "v3_rnnt_joint.int8.onnx": "343e49187edf9afce666b8e37e43b976a67861723d113bdc59e79ec5be796491",
+    "v3_vocab.txt": "a9143c30844d3c0bee3e9e927e4084774eb1b9eeaafc473b2c4521e4911a7c07"
+  }
+}

@@ -1,0 +1,3 @@
+"""Public verification keys for this distribution."""
+ACTIVATION_PUBLIC = "c52309936ab35743c341f060e636bb3dca933aec8b66a13d20dc2287f1fff168"
+UPDATES_PUBLIC = "4fb43c7ce78e2fb37f0b081ad580fa52cc46af25e1a6883947e3d00240934036"

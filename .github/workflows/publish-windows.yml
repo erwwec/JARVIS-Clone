@@ -1,0 +1,41 @@
+name: Publish signed Windows release
+on:
+  push:
+    branches: ['main']
+    paths: ['release/update.json', 'release/build-run.txt']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install requests cryptography
+      - name: Verify detached publisher signature and publish exact artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          build_run=$(cat release/build-run.txt)
+          [[ "$build_run" =~ ^[0-9]+$ ]]
+          gh run download "$build_run" --name jarvis-windows-x64 --dir dist
+          PYTHONPATH=app python - <<'PY'
+          from pathlib import Path
+          from core.build_info import VERSION
+          from core.updater import validate_manifest, verify_installer
+          manifest = validate_manifest(Path('release/update.json').read_bytes())
+          assert manifest['version'] == VERSION
+          verify_installer(Path('dist') / manifest['file'], manifest)
+          Path('release/version.txt').write_text(VERSION)
+          PY
+          release_version=$(cat release/version.txt)
+          gh release create "v$release_version" --target "$GITHUB_SHA" --latest \
+            --title "JARVIS Windows $release_version" \
+            --notes "Установщик Windows x64. Активация через @activator_jarvis_bot." \
+            "dist/JARVIS-Setup-$release_version-x64.exe" release/update.json
