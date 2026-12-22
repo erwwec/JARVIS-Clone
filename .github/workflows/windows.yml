@@ -48,7 +48,8 @@ jobs:
           $root = Join-Path $env:RUNNER_TEMP 'jarvis smoke install'
           $p = Start-Process $setup.FullName "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon /DIR=`"$root`"" -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Installer exit $($p.ExitCode)" }
-          & (Join-Path $root 'python\python.exe') (Join-Path $root 'app\launch.pyw') --version
+          $version = & python -c "from app.core.build_info import VERSION; print(VERSION)"
+          & (Join-Path $root "python-$version\python.exe") (Join-Path $root 'app\launch.pyw') --version
           if ($LASTEXITCODE -ne 0) { throw 'Installed version failed' }
           $desktop = [Environment]::GetFolderPath('Desktop')
           $shortcut = Join-Path $desktop 'JARVIS Windows.lnk'

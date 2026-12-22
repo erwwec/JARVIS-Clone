@@ -1,5 +1,5 @@
 #ifndef BuildVersion
-  #define BuildVersion "0.5.0"
+  #define BuildVersion "0.5.2"
 #endif
 #ifndef PayloadDir
   #define PayloadDir "..\build\payload"
@@ -39,15 +39,17 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "Создать ярлык на рабочем столе"; GroupDescription: "Ярлыки:"
 
 [Files]
-Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
+Source: "{#PayloadDir}\app\*"; DestDir: "{app}\app"; Flags: recursesubdirs createallsubdirs ignoreversion
+; The previous updater still holds its runtime DLLs until Setup returns.
+Source: "{#PayloadDir}\python\*"; DestDir: "{app}\python-{#BuildVersion}"; Flags: recursesubdirs createallsubdirs ignoreversion
 
 [Icons]
-Name: "{group}\JARVIS Windows"; Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\app\launch.pyw"""; IconFilename: "{app}\app\assets\jarvis.ico"; WorkingDir: "{app}\app"
-Name: "{autodesktop}\JARVIS Windows"; Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\app\launch.pyw"""; IconFilename: "{app}\app\assets\jarvis.ico"; WorkingDir: "{app}\app"; Tasks: desktopicon
+Name: "{group}\JARVIS Windows"; Filename: "{app}\python-{#BuildVersion}\pythonw.exe"; Parameters: """{app}\app\launch.pyw"""; IconFilename: "{app}\app\assets\jarvis.ico"; WorkingDir: "{app}\app"
+Name: "{autodesktop}\JARVIS Windows"; Filename: "{app}\python-{#BuildVersion}\pythonw.exe"; Parameters: """{app}\app\launch.pyw"""; IconFilename: "{app}\app\assets\jarvis.ico"; WorkingDir: "{app}\app"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\app\launch.pyw"""; WorkingDir: "{app}\app"; Description: "Запустить JARVIS"; Flags: nowait postinstall skipifsilent
-Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\app\launch.pyw"""; WorkingDir: "{app}\app"; Flags: nowait; Check: RestartRequested
+Filename: "{app}\python-{#BuildVersion}\pythonw.exe"; Parameters: """{app}\app\launch.pyw"""; WorkingDir: "{app}\app"; Description: "Запустить JARVIS"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\python-{#BuildVersion}\pythonw.exe"; Parameters: """{app}\app\launch.pyw"""; WorkingDir: "{app}\app"; Flags: nowait; Check: RestartRequested
 
 [Code]
 function RestartRequested: Boolean;
