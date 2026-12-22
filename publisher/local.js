@@ -20,6 +20,8 @@ sql.exec(`
   CREATE TABLE IF NOT EXISTS accounts(id INTEGER PRIMARY KEY, enabled INTEGER NOT NULL DEFAULT 1, hwid TEXT, last_reset TEXT, modified INTEGER NOT NULL);
   CREATE TABLE IF NOT EXISTS resets(id TEXT PRIMARY KEY, account INTEGER NOT NULL, before TEXT NOT NULL, after TEXT NOT NULL, host TEXT, os TEXT,
     created INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'pending', notified INTEGER NOT NULL DEFAULT 0);
+  CREATE TABLE IF NOT EXISTS activation_requests(id TEXT PRIMARY KEY, account INTEGER NOT NULL, hwid TEXT NOT NULL,
+    host TEXT, os TEXT, created INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'pending', notified INTEGER NOT NULL DEFAULT 0);
   CREATE TABLE IF NOT EXISTS audit(id TEXT PRIMARY KEY, account INTEGER NOT NULL, event TEXT NOT NULL, created INTEGER NOT NULL, hwid TEXT);
   CREATE TABLE IF NOT EXISTS metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL, expires INTEGER);
 `);
@@ -90,7 +92,7 @@ async function onUpdate(update) {
           { ":id": id, ":now": now() });
       }
       try { await call("deleteMessage", { chat_id: id, message_id: m.message_id }); } catch {}
-      await api.sendMessage({ chat_id: id, text: "Владелец привязан. Используйте /grant ID, /revoke ID и /log." });
+      await api.sendMessage({ chat_id: id, text: "Владелец привязан. Заявки: /requests. Управление: /grant ID, /revoke ID, /log." });
       console.log("Владелец подтверждён.");
     }
     return;

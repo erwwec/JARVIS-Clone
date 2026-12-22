@@ -27,3 +27,14 @@ export const audit = table("audit", {
   created: integer("created").notNull(),
   hwid: text("hwid"),
 });
+
+export const activationRequests = table("activation_requests", {
+  id: text("id").primaryKey(),
+  account: integer("account").notNull(),
+  hwid: text("hwid").notNull(),
+  host: text("host"),
+  os: text("os"),
+  created: integer("created").notNull(),
+  status: text("status").notNull().default("pending"),
+  notified: integer("notified").notNull().default(0),
+});
