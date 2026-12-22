@@ -25,6 +25,16 @@ python3 publisher/keys.py --keys /private/path/jarvis-keys issue JARVIS.jarvis-r
 2. С Node.js и Python на компьютере запустите `python3 publisher/configure.py --key /private/path/jarvis-keys/activation.key`. Укажите числовой Telegram ID владельца. Скрипт соберёт JavaScript, отправит код и применит добавочные миграции.
 3. Напишите боту `/start`, проверьте `/grant` и выдачу файла. Операторы проекта Telegram Serverless имеют доступ к развёрнутым серверным модулям, включая ключ активации. Держите доступ к проекту ограниченным.
 
+## Локальный режим
+
+Если Serverless ещё в списке ожидания, на Linux можно запустить этого же бота через Bot API, Node.js 22+ и пользовательский systemd. Код и SQLite работают на вашем ПК, поэтому бот отвечает, пока включён компьютер и запущен сервис. Используйте рабочий Bot API-токен, введённый в скрытом приглашении. Замените ранее раскрытый токен через BotFather.
+
+```sh
+python3 publisher/local_setup.py --key /private/path/jarvis-keys/activation.key --data /private/path/jarvis-bot
+```
+
+При первом запуске отправьте выведенную одноразовую команду `/claim …` в личный чат с ботом. Следующие запуски используют сохранённого владельца и ту же базу. Остановить временный сервис можно командой `systemctl --user stop jarvis-activator.service`. Перед переходом на Serverless остановите локальный опрос и перенесите актуальные привязки отдельно; у серверного проекта свой SQLite.
+
 ## Выпуск обновления
 
 Скачайте архив `jarvis-windows-x64` из успешной сборки Actions и подпишите извлечённый установщик:

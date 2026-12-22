@@ -43,7 +43,7 @@ Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubd
 
 [Icons]
 Name: "{group}\JARVIS Windows"; Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\app\launch.pyw"""; IconFilename: "{app}\app\assets\jarvis.ico"; WorkingDir: "{app}\app"
-Name: "{autodesktop}\Запустить JARVIS"; Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\app\launch.pyw"""; IconFilename: "{app}\app\assets\jarvis.ico"; WorkingDir: "{app}\app"; Tasks: desktopicon
+Name: "{autodesktop}\JARVIS Windows"; Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\app\launch.pyw"""; IconFilename: "{app}\app\assets\jarvis.ico"; WorkingDir: "{app}\app"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\app\launch.pyw"""; WorkingDir: "{app}\app"; Description: "Запустить JARVIS"; Flags: nowait postinstall skipifsilent
