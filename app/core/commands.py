@@ -295,9 +295,11 @@ class CommandStore:
 
     def match(self, text: str, threshold: float = 0.55) -> tuple[Command | None, float]:
         enabled = self.enabled_commands()
-        exact, _ = self._find_exact(text, enabled)
+        exact, query = self._find_exact(text, enabled)
         if exact is not None:
             return exact, 1.0
+        if re.match(r"^(?:(?:расскажи|объясни|подскажи|покажи)(?: мне)? )?как ", query):
+            return None, 0.0
         best: Command | None = None
         best_score = 0.0
         for cmd in enabled:
