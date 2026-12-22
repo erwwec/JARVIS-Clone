@@ -926,7 +926,7 @@ class SettingsPage(QWidget):
             rl.addStretch(1)
             box.addWidget(row)
         box.addStretch(1)
-        foot = QLabel("BY AMBIONYS · Windows")
+        foot = QLabel("BY ZEYROX · Windows")
         foot.setObjectName("Dim")
         box.addWidget(foot)
         return page

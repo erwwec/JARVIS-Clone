@@ -163,7 +163,7 @@ class MainWindow(QWidget):
         rv.addLayout(ctrl)
         self.sphere = SphereWidget(self._accent)
         rv.addWidget(self.sphere, 1)
-        foot = QLabel("BY AMBIONYS")
+        foot = QLabel("BY ZEYROX")
         foot.setAlignment(Qt.AlignCenter)
         foot.setStyleSheet("color: rgba(255,255,255,0.22); font-size: 9px; letter-spacing: 2px;")
         rv.addWidget(foot)

@@ -12,7 +12,7 @@
 AppId={{B81E420F-B1BA-49F9-BC85-0C1C3F5142F3}
 AppName=JARVIS Windows
 AppVersion={#BuildVersion}
-AppPublisher=AMBIONYS
+AppPublisher=ZEYROX
 AppPublisherURL=https://github.com/erwwec/JARVIS-Clone
 DefaultDirName={localappdata}\Programs\JARVIS Windows
 DefaultGroupName=JARVIS Windows

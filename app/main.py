@@ -760,7 +760,7 @@ def main():
     app.setApplicationName("JARVIS PRO")
     app.setApplicationDisplayName("JARVIS Interface")
     app.setDesktopFileName("jarvis-pro-windows")
-    app.setOrganizationName("AMBIONYS")
+    app.setOrganizationName("ZEYROX")
     app.setWindowIcon(application_icon())
     app.setQuitOnLastWindowClosed(False)
 
