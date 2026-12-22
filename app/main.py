@@ -11,7 +11,7 @@ import threading
 from pathlib import Path
 
 from PySide6.QtCore import QLockFile, QObject, Qt, QTimer, QUrl, Signal
-from PySide6.QtGui import QKeySequence, QShortcut
+from PySide6.QtGui import QDesktopServices, QKeySequence, QShortcut
 from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import QApplication, QFileDialog, QMenu, QMessageBox, QSystemTrayIcon
@@ -20,6 +20,7 @@ from core.actions import ActionRunner
 from core.brain import AIClient, History, IntentBrain, system_prompt
 from core.commands import CommandStore, normalize, strip_wake
 from core.settings import Settings, SettingsError, appdata_dir
+from core.support import SupportLog, telegram_report_urls
 from core.tg_bridge import TelegramBridge
 from core.voice import Recognizer, Speaker, input_problem, output_problem
 from core.activation import activated, hardware_id
@@ -61,11 +62,13 @@ class Application(QObject):
     say = Signal(str)
     minimize = Signal()
     start_timer = Signal(int)
+    report_error = Signal()
 
     def __init__(self, app):
         super().__init__()
         self.app = app
         self.settings = Settings()
+        self.support_log = SupportLog()
         self.store = CommandStore()
         self.brain = IntentBrain()
         self.history = History()
@@ -89,7 +92,7 @@ class Application(QObject):
         self.profile = ProfilePage(self.settings, accent)
         self.window.set_pages([self.chat, self.commands, self.prefs, self.past, self.profile])
         self.runner = ActionRunner(self.settings, self.play_sound.emit, self.say.emit,
-                                   self.minimize.emit, self.start_timer.emit)
+                                   self.minimize.emit, self.start_timer.emit, self.report_error.emit)
         self._sfx = QMediaPlayer(self)
         self._sfx_audio = QAudioOutput(self)
         self._sfx.setAudioOutput(self._sfx_audio)
@@ -130,6 +133,8 @@ class Application(QObject):
         self.window.close_requested.connect(self._close_window)
         self.window.minimize_requested.connect(self._minimize_window)
         self.commands.run_command.connect(self._run_from_catalog)
+        self.report_error.connect(self._report_error)
+        self.prefs.report_error_requested.connect(self._report_error)
         self.prefs.setting_changed.connect(self._setting_changed)
         self.prefs.appearance_changed.connect(self._appearance)
         self.past.new_chat.connect(self._new_chat)
@@ -213,6 +218,24 @@ class Application(QObject):
             self.window.setWindowFlag(Qt.WindowStaysOnTopHint, enabled)
             self.window.show()
 
+    def _report_error(self):
+        draft = self.support_log.draft()
+        prompt = QMessageBox(self.window)
+        prompt.setWindowTitle("Сообщить об ошибке")
+        prompt.setText("Открыть чат с ботом? Опишите проблему в черновике и отправьте сообщение.")
+        prompt.setInformativeText("В черновик добавятся события JARVIS, указанные ниже. "
+                                  "История чата, токены и лицензия в отчёт не входят.")
+        prompt.setDetailedText(draft)
+        open_button = prompt.addButton("Открыть Telegram", QMessageBox.AcceptRole)
+        prompt.addButton(QMessageBox.Cancel)
+        prompt.exec()
+        if prompt.clickedButton() is not open_button:
+            return
+        QApplication.clipboard().setText(draft)
+        if not any(QDesktopServices.openUrl(QUrl(url)) for url in telegram_report_urls(draft)):
+            QMessageBox.information(self.window, "Отчёт скопирован",
+                                    "Откройте @activator_jarvis_bot и вставьте черновик из буфера обмена.")
+
     def _check_update(self, manual=False):
         if self._update_busy:
             return
@@ -229,6 +252,7 @@ class Application(QObject):
 
     def _show_update(self, staged, manual, error):
         self._update_busy = False
+        self.support_log.record("update", "error" if error else "ready" if staged else "current")
         if not staged:
             if manual:
                 QMessageBox.information(self.window, "Обновление", error or "Доступна актуальная версия.")
@@ -527,6 +551,7 @@ class Application(QObject):
         if answer.strip():
             self._handle_ai_actions(request, answer)
         elif diagnostic:
+            self.support_log.record("AI", "error")
             fallback = request.get("fallback")
             self._finish(request, diagnostic + (f"\n\n{fallback}" if fallback else ""), False)
         else:
@@ -637,6 +662,10 @@ class Application(QObject):
                 self._finish(request, f"Команда «{command.name}» отменена.", False)
                 return
         cmd = copy.deepcopy(command)
+        action_ids = {action.get("id") for action in cmd.actions}
+        request["support_component"] = next(
+            (label for key, label in (("music_play", "music"), ("browser_open_default", "browser"))
+             if key in action_ids), "command")
         numeric = re.search(r"(?<!\w)(\d{1,3})(?!\w)", request["cleaned"])
         for action in cmd.actions:
             if action.get("value") == "{1}" and numeric:
@@ -654,6 +683,8 @@ class Application(QObject):
         threading.Thread(target=work, daemon=True).start()
 
     def _executed(self, request, text):
+        failed = any(line.startswith(("Ошибка:", "Не удалось")) for line in text.splitlines())
+        self.support_log.record(request.get("support_component", "command"), "error" if failed else "ok")
         self._finish(request, text)
 
     def _voice_diagnostics(self):

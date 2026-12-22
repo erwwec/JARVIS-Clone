@@ -53,6 +53,7 @@ def _section(title: str) -> QLabel:
 class SettingsPage(QWidget):
     appearance_changed = Signal(str, str, int)
     setting_changed = Signal(str, object)
+    report_error_requested = Signal()
     router_test_result = Signal(bool, str)
     codex_state = Signal(str, str)
     codex_models_received = Signal(object, str)
@@ -925,6 +926,9 @@ class SettingsPage(QWidget):
             rl.addWidget(v)
             rl.addStretch(1)
             box.addWidget(row)
+        report = QPushButton("Сообщить об ошибке")
+        report.clicked.connect(self.report_error_requested.emit)
+        box.addWidget(report)
         box.addStretch(1)
         foot = QLabel("BY ZEYROX · Windows")
         foot.setObjectName("Dim")

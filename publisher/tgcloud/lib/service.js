@@ -62,6 +62,29 @@ export function createService({ db, api, InputFile, kv, owner, license, now = ()
       });
       return;
     }
+    if (/^\/report(?:\s|$)/.test(text)) {
+      const body = text.slice("/report".length).trim();
+      const description = body.split("\n")[0].trim();
+      if (!description || description === "Опишите проблему здесь" || body.length > 3500) {
+        await send(id, "Замените «Опишите проблему здесь» своим описанием и отправьте отчёт ещё раз.");
+        return;
+      }
+      const key = "report/" + id;
+      const previous = await kv.get(key);
+      if (previous && now() - previous < 60) {
+        await send(id, "Подождите минуту перед отправкой следующего отчёта.");
+        return;
+      }
+      await api.sendDocument({
+        chat_id: owner,
+        document: new InputFile(encode(body), "JARVIS-report-" + id + "-" + message.message_id + ".txt",
+          { type: "text/plain" }),
+        caption: `Отчёт об ошибке JARVIS от Telegram ID ${id}`,
+      });
+      await kv.set(key, now(), { ttl: 60 });
+      await send(id, "Отчёт отправлен владельцу JARVIS.");
+      return;
+    }
     if (text === "/start" || text === "/id") {
       await send(id, `Ваш ID: ${id}. После выдачи доступа отправьте файл .jarvis-request из JARVIS. Для переноса на другой ПК используйте /reset. Имя ПК и версия Windows передаются, только если включены при экспорте.`
         + (id === owner ? "\nКоманды владельца: /grant ID, /revoke ID, /log." : ""));

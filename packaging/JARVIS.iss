@@ -1,5 +1,5 @@
 #ifndef BuildVersion
-  #define BuildVersion "0.5.2"
+  #define BuildVersion "0.5.3"
 #endif
 #ifndef PayloadDir
   #define PayloadDir "..\build\payload"

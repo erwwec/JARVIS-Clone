@@ -229,18 +229,29 @@ class CommandStore:
     # -- matching ---------------------------------------------------------
     @staticmethod
     def _find_exact(text: str, enabled: list[Command]) -> tuple[Command | None, str]:
-        # Keep exact user-defined commands ahead of the built-in fallback.
         q = normalize(strip_wake(text))
-        for cmd in enabled:
-            if q and q in cmd.variants():
-                return cmd, q
-        # GigaAM often omits punctuation between a greeting and the command.
+        music_phrases = {
+            "музыка", "открой музыку", "открыть музыку", "включи музыку", "включить музыку",
+            "запусти музыку", "запустить музыку", "поставь музыку", "поставить музыку",
+            "воспроизведи музыку", "воспроизвести музыку",
+        }
+        # The shipped Yandex command used to own generic phrases, including in saved catalogs.
         without_greeting = _GREETING_RE.sub("", q)
-        if without_greeting and without_greeting != q:
+        for phrase in dict.fromkeys((q, without_greeting)):
+            generic_music = phrase.removeprefix("пожалуйста ").removesuffix(" пожалуйста") in music_phrases
             for cmd in enabled:
-                if without_greeting in cmd.variants():
-                    return cmd, without_greeting
-            q = without_greeting
+                if generic_music and cmd.id == "2044" and any(
+                    action.get("id") == "catalog_open" and action.get("value") == "yandex-music"
+                    for action in cmd.actions
+                ):
+                    continue
+                if phrase and phrase in cmd.variants():
+                    return cmd, phrase
+            if generic_music:
+                return Command({"id": "builtin-music-play", "name": "Включить музыку",
+                                "phrase": text, "enabled": True,
+                                "actions": [{"id": "music_play", "value": ""}]}, "Музыка"), phrase
+        q = without_greeting or q
         # A generic request must never fuzzy-match a browser-specific command.
         # In particular, "открой браузер" previously selected Microsoft Edge.
         browser_phrases = {

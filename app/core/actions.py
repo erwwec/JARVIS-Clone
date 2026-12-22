@@ -6,6 +6,7 @@ import ctypes
 import ctypes.wintypes as wt
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -213,12 +214,13 @@ class ActionRunner:
 
     def __init__(self, settings, on_sound: Callable[[Path], None] | None = None,
                  on_say: Callable[[str], None] | None = None,
-                 on_minimize=None, on_timer=None) -> None:
+                 on_minimize=None, on_timer=None, on_report=None) -> None:
         self.settings = settings
         self.on_sound = on_sound
         self.on_say = on_say
         self.on_minimize = on_minimize
         self.on_timer = on_timer
+        self.on_report = on_report
 
     # -- entry ------------------------------------------------------------
     def run_command(self, command) -> list[str]:
@@ -290,6 +292,20 @@ class ActionRunner:
             except OSError:
                 continue
         if not path:
+            folders = {
+                "Firefox": ("Mozilla Firefox",),
+                "Google Chrome": ("Google", "Chrome", "Application"),
+                "Microsoft Edge": ("Microsoft", "Edge", "Application"),
+            }
+            path = shutil.which(exe)
+            for variable in ("ProgramW6432", "ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"):
+                directory = os.environ.get(variable)
+                if not directory or path:
+                    continue
+                candidate = Path(directory, *folders[selected], exe)
+                if candidate.is_file():
+                    path = str(candidate)
+        if not path:
             raise OSError(f"Браузер {selected} не найден. Проверьте, что он установлен")
         subprocess.Popen([path] + ([url] if url else []), shell=False)
 
@@ -317,8 +333,22 @@ class ActionRunner:
                 subprocess.Popen(value, shell=False)
         return ""
 
+    def act_music_play(self, _value: str) -> str:
+        selected = self.settings.get("profile_music", "Автоматически")
+        if selected == "Spotify":
+            return self.act_catalog_open("spotify")
+        if selected == "Яндекс Музыка":
+            return self.act_catalog_open("yandex-music")
+        return self.act_media_play_pause()
+
     def act_catalog_open(self, value: str) -> str:
         key = ALIASES.get(value.strip().lower(), value.strip().lower())
+        if key == "spotify":
+            try:
+                os.startfile("spotify:")
+            except OSError:
+                return "Не удалось открыть Spotify. Проверьте, что установлено приложение Spotify."
+            return "Открываю приложение Spotify."
         target = CATALOG_URLS.get(key, value)
         if target.startswith(("http://", "https://")):
             return self.act_launch_openurl(target)
@@ -447,6 +477,8 @@ class ActionRunner:
         return "Плагин недоступен в клоне"
 
     def act_command_report_errors(self, value: str) -> str:
+        if self.on_report:
+            self.on_report()
         return ""
 
     def act_workspace_volume(self, value: str) -> str:
