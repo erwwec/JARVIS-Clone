@@ -62,7 +62,6 @@ class Application(QObject):
     say = Signal(str)
     minimize = Signal()
     start_timer = Signal(int)
-    report_error = Signal()
 
     def __init__(self, app):
         super().__init__()
@@ -92,7 +91,7 @@ class Application(QObject):
         self.profile = ProfilePage(self.settings, accent)
         self.window.set_pages([self.chat, self.commands, self.prefs, self.past, self.profile])
         self.runner = ActionRunner(self.settings, self.play_sound.emit, self.say.emit,
-                                   self.minimize.emit, self.start_timer.emit, self.report_error.emit)
+                                   self.minimize.emit, self.start_timer.emit)
         self._sfx = QMediaPlayer(self)
         self._sfx_audio = QAudioOutput(self)
         self._sfx.setAudioOutput(self._sfx_audio)
@@ -133,7 +132,6 @@ class Application(QObject):
         self.window.close_requested.connect(self._close_window)
         self.window.minimize_requested.connect(self._minimize_window)
         self.commands.run_command.connect(self._run_from_catalog)
-        self.report_error.connect(self._report_error)
         self.prefs.report_error_requested.connect(self._report_error)
         self.prefs.setting_changed.connect(self._setting_changed)
         self.prefs.appearance_changed.connect(self._appearance)
@@ -223,11 +221,12 @@ class Application(QObject):
         prompt = QMessageBox(self.window)
         prompt.setWindowTitle("Сообщить об ошибке")
         prompt.setText("Открыть чат с ботом? Опишите проблему в черновике и отправьте сообщение.")
-        prompt.setInformativeText("В черновик добавятся события JARVIS, указанные ниже. "
-                                  "История чата, токены и лицензия в отчёт не входят.")
+        prompt.setInformativeText("Проверьте события в деталях. Если черновик не появился, вставьте его "
+                                  "из буфера обмена. История чата, токены и лицензия в отчёт не входят.")
         prompt.setDetailedText(draft)
         open_button = prompt.addButton("Открыть Telegram", QMessageBox.AcceptRole)
-        prompt.addButton(QMessageBox.Cancel)
+        cancel = prompt.addButton(QMessageBox.Cancel)
+        prompt.setDefaultButton(cancel)
         prompt.exec()
         if prompt.clickedButton() is not open_button:
             return

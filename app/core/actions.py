@@ -160,7 +160,6 @@ CATALOG_URLS = {
     "whatsapp": "https://web.whatsapp.com",
     "discord": "https://discord.com/app",
     "steam": "steam://open/main",
-    "spotify": "https://open.spotify.com",
 }
 
 ALIASES = {
@@ -214,13 +213,12 @@ class ActionRunner:
 
     def __init__(self, settings, on_sound: Callable[[Path], None] | None = None,
                  on_say: Callable[[str], None] | None = None,
-                 on_minimize=None, on_timer=None, on_report=None) -> None:
+                 on_minimize=None, on_timer=None) -> None:
         self.settings = settings
         self.on_sound = on_sound
         self.on_say = on_say
         self.on_minimize = on_minimize
         self.on_timer = on_timer
-        self.on_report = on_report
 
     # -- entry ------------------------------------------------------------
     def run_command(self, command) -> list[str]:
@@ -477,8 +475,6 @@ class ActionRunner:
         return "Плагин недоступен в клоне"
 
     def act_command_report_errors(self, value: str) -> str:
-        if self.on_report:
-            self.on_report()
         return ""
 
     def act_workspace_volume(self, value: str) -> str:
