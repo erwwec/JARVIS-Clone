@@ -39,3 +39,15 @@ jobs:
             --title "JARVIS Windows $release_version" \
             --notes "Установщик Windows x64. Активация через @activator_jarvis_bot." \
             "dist/JARVIS-Setup-$release_version-x64.exe" release/update.json
+
+      - name: Retire the superseded 0.4.2 download
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(cat release/version.txt)" == "0.5.0" ]] || exit 0
+          gh release view v0.5.0 --json isDraft,assets --jq             '.isDraft == false and ([.assets[].name] | contains(["JARVIS-Setup-0.5.0-x64.exe","update.json"]))' | grep -qx true
+          old=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v0.4.2" --jq '.id' 2>/dev/null || true)
+          if [[ "$old" =~ ^[0-9]+$ ]]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/$old" -F draft=true --jq '.draft' | grep -qx true
+          fi

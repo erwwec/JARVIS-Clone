@@ -83,6 +83,12 @@ async function onUpdate(update) {
     run("INSERT OR IGNORE INTO metadata(key,value) VALUES('owner',:id)", { ":id": JSON.stringify(id) });
     owner = await kv.get("owner");
     if (owner === id) {
+      const created = run("INSERT OR IGNORE INTO accounts(id,enabled,modified) VALUES(:id,1,:now)",
+        { ":id": id, ":now": now() });
+      if (created.changes) {
+        run("INSERT OR IGNORE INTO audit(id,account,event,created) VALUES('owner-bootstrap',:id,'owner_grant',:now)",
+          { ":id": id, ":now": now() });
+      }
       try { await call("deleteMessage", { chat_id: id, message_id: m.message_id }); } catch {}
       await api.sendMessage({ chat_id: id, text: "Владелец привязан. Используйте /grant ID, /revoke ID и /log." });
       console.log("Владелец подтверждён.");
